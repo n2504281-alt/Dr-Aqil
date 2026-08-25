@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Doctor OT Management</title>
+
+<!-- ===== PWA META TAGS ===== -->
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#102a43">
+<meta name="msapplication-TileColor" content="#102a43">
+<meta name="msapplication-TileImage" content="icons/icon-144.png">
+
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#f5f7fb;color:#182230}button,input,select,textarea{font:inherit}.sidebar{position:fixed;left:0;top:0;bottom:0;width:245px;background:#102a43;color:#fff;padding:22px 14px;z-index:20}.brand{display:flex;gap:12px;align-items:center;padding:4px 10px 25px}.brand-mark{width:40px;height:40px;border-radius:12px;background:#1f9d8b;display:grid;place-items:center;font-size:25px;font-weight:700}.brand b{display:block;font-size:17px}.brand small{color:#a9bdd0}.sidebar nav{display:grid;gap:6px}.nav{border:0;background:transparent;color:#d8e4ef;text-align:left;padding:12px 14px;border-radius:9px;cursor:pointer}.nav:hover,.nav.active{background:#1f9d8b;color:white}.main{margin-left:245px;min-height:100vh}.topbar{height:78px;background:#fff;border-bottom:1px solid #e5eaf0;padding:14px 28px;display:flex;align-items:center;gap:15px;justify-content:space-between}.topbar h1{margin:0;font-size:23px}.topbar p{margin:3px 0 0;color:#758399;font-size:13px}.today{font-size:13px;color:#64748b}.icon-btn{display:none;border:0;background:#eef4f8;border-radius:8px;padding:9px}.page{display:none;padding:25px 28px}.page.active{display:block}.grid{display:grid;gap:16px}.cards{grid-template-columns:repeat(4,1fr)}.card{background:#fff;border:1px solid #e5eaf0;border-radius:13px;padding:18px;box-shadow:0 2px 8px #0b27410a}.card .label{color:#758399;font-size:13px}.card .value{font-size:25px;font-weight:700;margin-top:7px}.card .hint{font-size:12px;color:#8b98a9;margin-top:5px}.section{background:#fff;border:1px solid #e5eaf0;border-radius:13px;padding:18px;margin-top:18px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.section h2{font-size:16px;margin:0}.btn{border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:600}.primary{background:#1f9d8b;color:#fff}.secondary{background:#edf3f7;color:#284156}.danger{background:#fee2e2;color:#b42318}.small{padding:7px 10px;font-size:12px}.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.filters input,.filters select,.form-grid input,.form-grid select,.form-grid textarea,.setting-row input{width:100%;border:1px solid #d9e1e8;border-radius:8px;padding:10px;background:#fff;outline:none}.filters>*{min-width:150px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:11px 10px;border-bottom:1px solid #edf0f3;text-align:left;font-size:13px;vertical-align:middle}th{color:#68778b;background:#fafbfc;font-weight:600}td .actions{display:flex;gap:5px}.badge{padding:4px 8px;border-radius:20px;background:#e9f7f4;color:#137568;font-size:11px}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.form-group label{display:block;font-size:12px;font-weight:600;margin-bottom:6px;color:#506176}.full{grid-column:1/-1}.calc{background:#f0f8f6;border:1px solid #cde9e3;padding:12px;border-radius:8px}.modal{position:fixed;inset:0;background:#07111c88;display:grid;place-items:center;padding:18px;z-index:50}.hidden{display:none!important}.modal-card{background:#fff;border-radius:14px;width:min(760px,100%);max-height:90vh;overflow:auto;padding:24px;position:relative}.close{position:absolute;right:15px;top:10px;border:0;background:transparent;font-size:26px;color:#7a8797;cursor:pointer}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini{background:#f8fafc;border-radius:9px;padding:12px}.mini b{display:block;font-size:17px;margin-top:4px}.empty{text-align:center;color:#8793a4;padding:30px}.setting-row{display:flex;gap:8px;margin-bottom:8px}.setting-row input{flex:1}.profile-box{display:grid;grid-template-columns:1fr 180px;gap:18px}.notice{background:#fff8e8;border:1px solid #f2d28a;padding:12px;border-radius:9px;color:#725517;font-size:13px}.danger-zone{border:1px solid #f1c5c5;background:#fffafa}.report-total{font-size:18px;font-weight:700}.file-name{font-size:12px;color:#68778b}.positive{color:#16826f}.negative{color:#c24141}
+@media(max-width:900px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.icon-btn{display:block}.cards{grid-template-columns:repeat(2,1fr)}.profile-box{grid-template-columns:1fr}.topbar{padding:14px 18px}.page{padding:18px}}
+@media(max-width:600px){.cards,.summary-grid,.form-grid{grid-template-columns:1fr}.today{display:none}.topbar h1{font-size:20px}.page{padding:14px}.section{padding:14px}}
+
+
+/* Professional dashboard/header enhancements */
+.profile-header{background:linear-gradient(135deg,#102a43 0%,#174e6b 58%,#1f9d8b 100%);color:#fff;border-radius:18px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 10px 28px rgba(16,42,67,.16);margin-bottom:18px}
+.profile-header .doctor-main{display:flex;align-items:center;gap:16px}.doctor-avatar{width:58px;height:58px;border-radius:15px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:25px;font-weight:800}.profile-header h2{margin:0;font-size:23px}.profile-header .quals{margin-top:5px;color:#d9edf0;font-size:13px;line-height:1.55}.profile-header .date-box{text-align:right;color:#dcecf0;font-size:13px}.profile-header .date-box b{display:block;color:#fff;font-size:15px;margin-bottom:3px}
+.dashboard-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}.metric-card{position:relative;overflow:hidden}.metric-icon{width:40px;height:40px;border-radius:11px;background:#edf7f5;color:#187c70;display:grid;place-items:center;font-weight:800;position:absolute;right:18px;top:18px}.metric-card .value{font-size:27px}.metric-card.primary-card{background:#f0faf8;border-color:#cde9e3}.dashboard-panel{height:100%}.activity-list{display:grid;gap:10px}.activity-item{display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid #edf0f3;border-radius:10px}.activity-item .left{display:flex;gap:10px;align-items:center}.activity-dot{width:9px;height:9px;border-radius:50%;background:#1f9d8b}.activity-item small{color:#8290a2}.quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick-actions .btn{padding:13px}
+@media(max-width:900px){.dashboard-grid{grid-template-columns:1fr}.profile-header{align-items:flex-start}.profile-header .date-box{text-align:left}}
+@media(max-width:600px){.profile-header{padding:18px;flex-direction:column}.profile-header .date-box{width:100%}.quick-actions{grid-template-columns:1fr}.doctor-avatar{width:50px;height:50px}.profile-header h2{font-size:19px}}
+
+/* PWA Install Button */
+.install-banner {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #102a43;
+  color: white;
+  padding: 14px 24px;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  z-index: 100;
+  align-items: center;
+  gap: 16px;
+  max-width: 90%;
+  animation: slideUp 0.4s ease;
+}
+.install-banner.show { display: flex; }
+.install-banner .install-icon {
+  font-size: 28px;
+  background: #1f9d8b;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.install-banner .install-text { font-size: 14px; }
+.install-banner .install-text b { display: block; font-size: 16px; }
+.install-banner .btn-close-install {
+  background: transparent;
+  border: none;
+  color: #a9bdd0;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 0 5px;
+}
+@keyframes slideUp {
+  from { transform: translateX(-50%) translateY(30px); opacity: 0; }
+  to { transform: translateX(-50%) translateY(0); opacity: 1; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">+</div><div><b id="brandName">Doctor OT</b><small>Management System</small></div></div>
+    <nav>
+      <button class="nav active" data-page="dashboard">Dashboard</button>
+      <button class="nav" data-page="patients">Patients</button>
+      <button class="nav" data-page="opd">OPD</button>
+      <button class="nav" data-page="expenses">Expenses</button>
+      <button class="nav" data-page="payments">Doctor Payment</button>
+      <button class="nav" data-page="reports">Reports</button>
+      <button class="nav" data-page="settings">Settings</button>
+      <button class="nav" data-page="backup">Backup</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="menuBtn" class="icon-btn">☰</button>
+      <div><h1 id="pageTitle">Dashboard</h1><p id="pageSub">Overview of your OT finances and activity</p><p id="doctorHeader" style="margin:3px 0 0;font-size:12px;color:#1f7f73;font-weight:600"></p></div>
+      <div class="today" id="topDate"></div>
+    </header>
+
+    <section id="dashboard" class="page active"></section>
+    <section id="patients" class="page"></section>
+    <section id="opd" class="page"></section>
+    <section id="expenses" class="page"></section>
+    <section id="payments" class="page"></section>
+    <section id="reports" class="page"></section>
+    <section id="settings" class="page"></section>
+    <section id="backup" class="page"></section>
+  </main>
+</div>
+
+<!-- PWA Install Banner -->
+<div id="installBanner" class="install-banner">
+  <div class="install-icon">📲</div>
+  <div class="install-text">
+    <b>Install Doctor OT</b>
+    <span>Add to home screen for easy access</span>
+  </div>
+  <button class="btn primary small" id="installBtn" style="white-space:nowrap;">Install</button>
+  <button class="btn-close-install" id="closeInstallBanner">✕</button>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">×</button><div id="modalBody"></div></div></div>
+<input type="file" id="restoreFile" accept=".json" hidden>
+<script>
+const KEY="doctorOT_v1";
+const defaults={doctor:{name:"Doctor OT",phone:"",email:"",qualifications:[]},procedures:[],patients:[],opd:[],expenses:[],payments:[]};
+let db=loadDB(), currentPage="dashboard";
+
+function loadDB(){try{return Object.assign(structuredClone(defaults),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){return structuredClone(defaults)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function money(n){return "Rs. "+Number(n||0).toLocaleString("en-PK",{maximumFractionDigits:2})}
+function esc(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function today(){return new Date().toISOString().slice(0,10)}
+function dayName(d){return new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"long"})}
+function fmtDate(d){return d?new Date(d+"T12:00:00").toLocaleDateString("en-GB"):"-"}
+function n(v){return parseFloat(v)||0}
+function patientConsultant(p){return n(p.total)-n(p.otCharges)-n(p.medicine)}
+function cashInHand(){
+  const income = db.patients.reduce((s,p)=>s+patientConsultant(p),0) + 
+                 db.opd.reduce((s,x)=>s+n(x.total),0);
+  const expenses = db.expenses.reduce((s,x)=>s+n(x.amount),0);
+  const payments = db.payments.reduce((s,x)=>s+n(x.amount),0);
+  return income - expenses - payments;
+}
+function dateRange(period,from,to){
+  const end=to||today(), d=new Date(end+"T12:00:00"); let start=end;
+  if(period==="today") start=end;
+  else if(period==="week"){d.setDate(d.getDate()-6);start=d.toISOString().slice(0,10)}
+  else if(period==="month"){start=end.slice(0,7)+"-01"}
+  else start=from||end;
+  return [start,end]
+}
+function inRange(date,a,b){return date>=a&&date<=b}
+function calcText(total,ot,med){return money(n(total)-n(ot)-n(med))}
+
+function renderAll(){renderDashboard();renderPatients();renderOPD();renderExpenses();renderPayments();renderReports();renderSettings();renderBackup();document.getElementById("brandName").textContent=db.doctor.name||"Doctor OT";document.getElementById("doctorHeader").textContent=(db.doctor.name||"Doctor OT")+"  •  "+((db.doctor.qualifications||[]).filter(Boolean).join(" • ")||"Medical Professional");document.getElementById("topDate").textContent=new Date().toLocaleDateString("en-GB",{weekday:"short",day:"2-digit",month:"short",year:"numeric"})}
+
+function renderDashboard(){
+ const t=today(), ps=db.patients.filter(x=>x.date===t), os=db.opd.filter(x=>x.date===t), es=db.expenses.filter(x=>x.date===t), pays=db.payments.filter(x=>x.date===t);
+ const consultant=ps.reduce((s,p)=>s+patientConsultant(p),0), opd=os.reduce((s,x)=>s+n(x.total),0), exp=es.reduce((s,x)=>s+n(x.amount),0), paid=pays.reduce((s,x)=>s+n(x.amount),0);
+ const initials=(db.doctor.name||"Doctor OT").split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+ const quals=(db.doctor.qualifications||[]).filter(Boolean).join(" • ");
+ document.getElementById("dashboard").innerHTML=`
+ <div class="profile-header">
+   <div class="doctor-main">
+     <div class="doctor-avatar">${esc(initials||"DR")}</div>
+     <div>
+       <h2>${esc(db.doctor.name||"Doctor OT")}</h2>
+       <div class="quals">${esc(quals||"Medical Professional")}</div>
+     </div>
+   </div>
+   <div class="date-box"><b>${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}</b>Today's overview</div>
+ </div>
+ <div class="grid cards">
+   <div class="card metric-card primary-card"><div class="metric-icon">₨</div><div class="label">Cash in Hand</div><div class="value">${money(cashInHand())}</div><div class="hint">Current available balance</div></div>
+   <div class="card metric-card"><div class="metric-icon">PT</div><div class="label">Today's Consultant</div><div class="value">${money(consultant)}</div><div class="hint">${ps.length} patient(s) today</div></div>
+   <div class="card metric-card"><div class="metric-icon">OPD</div><div class="label">Today's OPD</div><div class="value">${money(opd)}</div><div class="hint">${os.length} OPD entr${os.length===1?"y":"ies"}</div></div>
+   <div class="card metric-card"><div class="metric-icon">E</div><div class="label">Today's Expenses</div><div class="value">${money(exp)}</div><div class="hint">${es.length} expense(s) today</div></div>
+ </div>
+ <div class="grid cards" style="margin-top:0">
+   <div class="card metric-card"><div class="metric-icon">−</div><div class="label">Doctor Payments</div><div class="value">${money(paid)}</div><div class="hint">${pays.length} payment(s) today</div></div>
+ </div>
+ <div class="dashboard-grid">
+   <div class="section dashboard-panel">
+     <div class="section-head"><h2>Quick Actions</h2></div>
+     <div class="quick-actions">
+       <button class="btn primary" onclick="openPatient()">+ Add Patient</button>
+       <button class="btn secondary" onclick="openOPD()">+ Add OPD</button>
+       <button class="btn secondary" onclick="openExpense()">+ Add Expense</button>
+       <button class="btn secondary" onclick="openPayment()">+ Doctor Payment</button>
+     </div>
+     <div class="section" style="margin-top:16px;padding:0;border:0;box-shadow:none">
+       <div class="section-head"><h2>Today's Activity</h2></div>
+       ${activityTable(ps,os,es,pays)}
+     </div>
+   </div>
+   <div class="section dashboard-panel">
+     <div class="section-head"><h2>Today's Summary</h2></div>
+     <div class="activity-list">
+       <div class="activity-item"><div class="left"><span class="activity-dot"></span><div><b>Patients</b><br><small>Today's patient entries</small></div></div><b>${ps.length}</b></div>
+       <div class="activity-item"><div class="left"><span class="activity-dot"></span><div><b>Consultant Charges</b><br><small>After OT & medicine</small></div></div><b>${money(consultant)}</b></div>
+       <div class="activity-item"><div class="left"><span class="activity-dot"></span><div><b>OPD Collection</b><br><small>Total OPD received</small></div></div><b>${money(opd)}</b></div>
+       <div class="activity-item"><div class="left"><span class="activity-dot" style="background:#c24141;"></span><div><b>Expenses</b><br><small>Total expenses today</small></div></div><b class="negative">${money(exp)}</b></div>
+       <div class="activity-item"><div class="left"><span class="activity-dot"></span><div><b>Doctor Payments</b><br><small>Paid from cash</small></div></div><b class="negative">${money(paid)}</b></div>
+       <div class="activity-item" style="background:#f0faf8;border-color:#cde9e3"><div class="left"><span class="activity-dot"></span><div><b>Net Cash in Hand</b><br><small>Current overall balance</small></div></div><b class="positive">${money(cashInHand())}</b></div>
+     </div>
+   </div>
+ </div>`;
+}
+function activityTable(ps,os,es,pays){
+ let rows=ps.map(p=>`<tr><td>Patient</td><td>${esc(p.name)}</td><td>${esc(p.procedure)}</td><td>${money(patientConsultant(p))}</td></tr>`)
+ .concat(os.map(o=>`<tr><td>OPD</td><td>Daily OPD</td><td>-</td><td>${money(o.total)}</td></tr>`))
+ .concat(es.map(e=>`<tr><td>Expense</td><td>${esc(e.category||"General")}</td><td>${esc(e.note||"-")}</td><td class="negative">-${money(e.amount)}</td></tr>`))
+ .concat(pays.map(x=>`<tr><td>Payment</td><td>Doctor Payment</td><td>${esc(x.note||"-")}</td><td class="negative">-${money(x.amount)}</td></tr>`));
+ return rows.length?`<div class="table-wrap"><table><thead><tr><th>Type</th><th>Name</th><th>Details</th><th>Amount</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`:`<div class="empty">No activity recorded today.</div>`;
+}
+
+function renderPatients(){
+ const rows=db.patients.map((p,i)=>`<tr><td>${i+1}</td><td>${fmtDate(p.date)}</td><td>${dayName(p.date)}</td><td><b>${esc(p.name)}</b><br><span class="file-name">${esc(p.father||"")}</span></td><td>${esc(p.gender)}</td><td>${esc(p.procedure)}</td><td>${money(p.total)}</td><td>${money(p.otCharges)}</td><td>${money(p.medicine)}</td><td><b>${money(patientConsultant(p))}</b></td><td><div class="actions"><button class="btn secondary small" onclick="openPatient('${p.id}')">Edit</button><button class="btn danger small" onclick="deleteItem('patients','${p.id}')">Delete</button></div></td></tr>`).join("");
+ document.getElementById("patients").innerHTML=`<div class="section"><div class="section-head"><h2>Patients</h2><button class="btn primary" onclick="openPatient()">+ Add New Patient</button></div><div class="table-wrap"><table><thead><tr><th>S.No</th><th>Date</th><th>Day</th><th>Patient / Father-Husband</th><th>Gender</th><th>Procedure</th><th>Total</th><th>OT Charges</th><th>Medicine</th><th>Consultant</th><th>Actions</th></tr></thead><tbody>${rows||`<tr><td colspan="11" class="empty">No patients yet.</td></tr>`}</tbody></table></div></div>`;
+}
+function renderOPD(){
+ const rows=db.opd.map((o,i)=>`<tr><td>${i+1}</td><td>${fmtDate(o.date)}</td><td>${dayName(o.date)}</td><td><b>${money(o.total)}</b></td><td>${esc(o.note||"-")}</td><td><div class="actions"><button class="btn secondary small" onclick="openOPD('${o.id}')">Edit</button><button class="btn danger small" onclick="deleteItem('opd','${o.id}')">Delete</button></div></td></tr>`).join("");
+ document.getElementById("opd").innerHTML=`<div class="section"><div class="section-head"><h2>OPD Collection</h2><button class="btn primary" onclick="openOPD()">+ Add OPD</button></div><div class="table-wrap"><table><thead><tr><th>S.No</th><th>Date</th><th>Day</th><th>Total OPD</th><th>Note</th><th>Actions</th></tr></thead><tbody>${rows||`<tr><td colspan="6" class="empty">No OPD entries yet.</td></tr>`}</tbody></table></div></div>`;
+}
+function renderExpenses(){
+ const expenseCategories = ["General", "Utilities", "Staff Salary", "Equipment", "Medicine", "Maintenance", "Rent", "Others"];
+ const rows=db.expenses.map((e,i)=>`<tr><td>${i+1}</td><td>${fmtDate(e.date)}</td><td>${dayName(e.date)}</td><td><span class="badge">${esc(e.category||"General")}</span></td><td>${esc(e.note||"-")}</td><td><b class="negative">${money(e.amount)}</b></td><td>${e.receipt?`<span class="file-name">📎 ${esc(e.receipt.name)}</span>`:"-"}</td><td><div class="actions"><button class="btn secondary small" onclick="openExpense('${e.id}')">Edit</button><button class="btn danger small" onclick="deleteItem('expenses','${e.id}')">Delete</button></div></td></tr>`).join("");
+ document.getElementById("expenses").innerHTML=`<div class="section"><div class="section-head"><div><h2>Expenses</h2><div class="file-name">Total expenses: ${money(db.expenses.reduce((s,x)=>s+n(x.amount),0))}</div></div><button class="btn primary" onclick="openExpense()">+ Add Expense</button></div>
+ <div class="filters"><input type="date" id="expenseFrom" placeholder="From"><input type="date" id="expenseTo" placeholder="To"><select id="expenseCategory"><option value="">All Categories</option>${expenseCategories.map(c=>`<option value="${c}">${c}</option>`).join("")}</select><button class="btn secondary small" onclick="filterExpenses()">Filter</button><button class="btn secondary small" onclick="clearExpenseFilter()">Clear</button></div>
+ <div class="table-wrap"><table><thead><tr><th>S.No</th><th>Date</th><th>Day</th><th>Category</th><th>Description</th><th>Amount</th><th>Receipt</th><th>Actions</th></tr></thead><tbody id="expenseTableBody">${rows||`<tr><td colspan="8" class="empty">No expenses yet.</td></tr>`}</tbody></table></div></div>`;
+}
+function renderPayments(){
+ const rows=db.payments.map((p,i)=>`<tr><td>${i+1}</td><td>${fmtDate(p.date)}</td><td><b>${money(p.amount)}</b></td><td>${esc(p.note||"-")}</td><td>${p.proof?`<span class="file-name">${esc(p.proof.name||"Attached file")}</span>`:"-"}</td><td><div class="actions"><button class="btn secondary small" onclick="openPayment('${p.id}')">Edit</button><button class="btn danger small" onclick="deleteItem('payments','${p.id}')">Delete</button></div></td></tr>`).join("");
+ document.getElementById("payments").innerHTML=`<div class="section"><div class="section-head"><div><h2>Doctor Payments</h2><div class="file-name">Available cash: ${money(cashInHand())}</div></div><button class="btn primary" onclick="openPayment()">+ Add Payment</button></div><div class="table-wrap"><table><thead><tr><th>S.No</th><th>Date</th><th>Amount</th><th>Note</th><th>Proof</th><th>Actions</th></tr></thead><tbody>${rows||`<tr><td colspan="6" class="empty">No doctor payments yet.</td></tr>`}</tbody></table></div></div>`;
+}
+function renderReports(){
+ document.getElementById("reports").innerHTML=`<div class="section"><div class="section-head"><h2>Reports</h2></div>
+ <div class="filters"><select id="reportPeriod" onchange="loadReport()"><option value="today">Today</option><option value="week">Weekly</option><option value="month">Monthly</option><option value="custom">Custom</option></select><input type="date" id="reportFrom" onchange="loadReport()" style="display:none"><input type="date" id="reportTo" onchange="loadReport()" style="display:none"><button class="btn secondary" onclick="window.print()">Print Report</button></div><div id="reportContent"></div></div>`;
+ loadReport();
+}
+function loadReport(){
+ const period=document.getElementById("reportPeriod"), from=document.getElementById("reportFrom"), to=document.getElementById("reportTo");
+ if(!period)return; let custom=period.value==="custom";from.style.display=custom?"block":"none";to.style.display=custom?"block":"none";
+ let [a,b]=dateRange(period.value,from.value,to.value||today());
+ const ps=db.patients.filter(x=>inRange(x.date,a,b)), os=db.opd.filter(x=>inRange(x.date,a,b)), es=db.expenses.filter(x=>inRange(x.date,a,b)), pays=db.payments.filter(x=>inRange(x.date,a,b));
+ const total=ps.reduce((s,p)=>s+n(p.total),0), ot=ps.reduce((s,p)=>s+n(p.otCharges),0), med=ps.reduce((s,p)=>s+n(p.medicine),0), consultant=ps.reduce((s,p)=>s+patientConsultant(p),0), opd=os.reduce((s,x)=>s+n(x.total),0), exp=es.reduce((s,x)=>s+n(x.amount),0), paid=pays.reduce((s,x)=>s+n(x.amount),0);
+ const netIncome = consultant + opd - exp - paid;
+ document.getElementById("reportContent").innerHTML=`<div class="summary-grid"><div class="mini">Patient Total<b>${money(total)}</b></div><div class="mini">OT Charges<b>${money(ot)}</b></div><div class="mini">OT Medicine<b>${money(med)}</b></div><div class="mini">Consultant Charges<b>${money(consultant)}</b></div><div class="mini">OPD<b>${money(opd)}</b></div><div class="mini">Expenses<b class="negative">${money(exp)}</b></div><div class="mini">Doctor Payments<b class="negative">${money(paid)}</b></div><div class="mini" style="background:#e9f7f4;border:1px solid #cde9e3"><b>Net Income<b style="color:#16826f;font-size:20px;display:block">${money(netIncome)}</b></b></div></div>
+ <div class="section" style="margin-top:14px"><div class="section-head"><h2>Patients (${ps.length})</h2><span class="report-total">${money(consultant)}</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Patient</th><th>Procedure</th><th>Total</th><th>OT</th><th>Medicine</th><th>Consultant</th><th>Edit</th></tr></thead><tbody>${ps.map(p=>`<tr><td>${fmtDate(p.date)}</td><td>${esc(p.name)}</td><td>${esc(p.procedure)}</td><td>${money(p.total)}</td><td>${money(p.otCharges)}</td><td>${money(p.medicine)}</td><td>${money(patientConsultant(p))}</td><td><button class="btn secondary small" onclick="openPatient('${p.id}')">Edit</button></td></tr>`).join("")||`<tr><td colspan="8" class="empty">No patient records.</td></tr>`}</tbody></table></div></div>
+ <div class="section"><div class="section-head"><h2>OPD</h2><span class="report-total">${money(opd)}</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Day</th><th>Total OPD</th><th>Edit</th></tr></thead><tbody>${os.map(o=>`<tr><td>${fmtDate(o.date)}</td><td>${dayName(o.date)}</td><td>${money(o.total)}</td><td><button class="btn secondary small" onclick="openOPD('${o.id}')">Edit</button></td></tr>`).join("")||`<tr><td colspan="4" class="empty">No OPD records.</td></tr>`}</tbody></table></div></div>
+ <div class="section"><div class="section-head"><h2>Expenses</h2><span class="report-total negative">${money(exp)}</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th>Edit</th></tr></thead><tbody>${es.map(e=>`<tr><td>${fmtDate(e.date)}</td><td><span class="badge">${esc(e.category||"General")}</span></td><td>${esc(e.note||"-")}</td><td class="negative">-${money(e.amount)}</td><td><button class="btn secondary small" onclick="openExpense('${e.id}')">Edit</button></td></tr>`).join("")||`<tr><td colspan="5" class="empty">No expenses.</td></tr>`}</tbody></table></div></div>
+ <div class="section"><div class="section-head"><h2>Doctor Payments</h2><span class="report-total negative">${money(paid)}</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Amount</th><th>Note</th><th>Edit</th></tr></thead><tbody>${pays.map(p=>`<tr><td>${fmtDate(p.date)}</td><td class="negative">-${money(p.amount)}</td><td>${esc(p.note||"-")}</td><td><button class="btn secondary small" onclick="openPayment('${p.id}')">Edit</button></td></tr>`).join("")||`<tr><td colspan="4" class="empty">No payments.</td></tr>`}</tbody></table></div></div>`;
+}
+function renderSettings(){
+ const q=db.doctor.qualifications||[], procs=db.procedures||[];
+ document.getElementById("settings").innerHTML=`<div class="section"><div class="section-head"><h2>Doctor Profile</h2><button class="btn primary" onclick="saveDoctor()">Save Profile</button></div><div class="profile-box"><div class="form-grid">
+ <div class="form-group"><label>Doctor Name</label><input id="docName" value="${esc(db.doctor.name)}"></div><div class="form-group"><label>Phone</label><input id="docPhone" value="${esc(db.doctor.phone)}"></div><div class="form-group"><label>Email</label><input id="docEmail" value="${esc(db.doctor.email)}"></div>
+ </div><div class="notice">Qualifications appear vertically on the profile/print view. Add each qualification as a separate line.</div></div></div>
+ <div class="section"><div class="section-head"><h2>Qualifications</h2></div><div id="quals">${q.map((x,i)=>`<div class="setting-row"><input value="${esc(x)}" onchange="db.doctor.qualifications[${i}]=this.value;save()"><button class="btn danger small" onclick="removeQualification(${i})">Delete</button></div>`).join("")}</div><button class="btn secondary" onclick="addQualification()">+ Add Qualification</button></div>
+ <div class="section"><div class="section-head"><h2>Procedures</h2></div><div id="procedures">${procs.map((x,i)=>`<div class="setting-row"><input value="${esc(x)}" onchange="db.procedures[${i}]=this.value;save()"><button class="btn danger small" onclick="removeProcedure(${i})">Delete</button></div>`).join("")}</div><button class="btn secondary" onclick="addProcedure()">+ Add Procedure</button></div>`;
+}
+function renderBackup(){
+ document.getElementById("backup").innerHTML=`<div class="section"><div class="section-head"><h2>Backup & Restore</h2></div><div class="notice">Your records are stored in this browser's Local Storage. Regular backups are strongly recommended before clearing browser data or changing devices.</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn primary" onclick="exportBackup()">Export Full Backup</button><button class="btn secondary" onclick="document.getElementById('restoreFile').click()">Restore Backup</button></div></div>
+ <div class="section danger-zone"><div class="section-head"><h2>Danger Zone</h2></div><p class="file-name">This permanently clears all locally stored records.</p><button class="btn danger" onclick="resetAll()">Clear All Data</button></div>`;
+}
+function modal(title,body){document.getElementById("modalBody").innerHTML=`<h2 style="margin-top:0">${title}</h2>${body}`;document.getElementById("modal").classList.remove("hidden")}
+function closeModal(){document.getElementById("modal").classList.add("hidden")}
+document.getElementById("closeModal").onclick=closeModal;document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeModal()}
+
+function openPatient(id){
+ const p=db.patients.find(x=>x.id===id)||{id:uid(),date:today(),name:"",father:"",gender:"",procedure:"",total:"",otCharges:"",medicine:""};
+ modal(id?"Edit Patient":"Add New Patient",`<form id="patientForm" class="form-grid">
+ <div class="form-group"><label>Date</label><input id="pdate" type="date" value="${p.date}"><small id="pday" class="file-name">${dayName(p.date)}</small></div>
+ <div class="form-group"><label>Day</label><input id="pdayInput" value="${dayName(p.date)}" readonly></div>
+ <div class="form-group"><label>Patient Name *</label><input id="pname" required value="${esc(p.name)}"></div>
+ <div class="form-group"><label>Father Name / Husband Name</label><input id="pfather" value="${esc(p.father)}"></div>
+ <div class="form-group"><label>Gender</label><select id="pgender"><option value="">Select Gender</option>${["Male","Female","Other","Prefer not to say"].map(x=>`<option ${p.gender===x?"selected":""}>${x}</option>`).join("")}</select></div>
+ <div class="form-group"><label>Procedure</label><select id="pprocedure"><option value="">Select Procedure</option>${db.procedures.map(x=>`<option ${p.procedure===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+ <div class="form-group"><label>Total Payment</label><input id="ptotal" type="number" min="0" step="0.01" value="${p.total}"></div>
+ <div class="form-group"><label>OT Charges</label><input id="pot" type="number" min="0" step="0.01" value="${p.otCharges}"></div>
+ <div class="form-group"><label>OT Medicine</label><input id="pmed" type="number" min="0" step="0.01" value="${p.medicine}"></div>
+ <div class="calc"><b>Consultant Charges</b><div id="pconsult">${calcText(p.total,p.otCharges,p.medicine)}</div></div>
+ <div class="full"><button class="btn primary" style="width:100%">Save Patient</button></div></form>`);
+ const update=()=>{document.getElementById("pdayInput").value=dayName(document.getElementById("pdate").value);document.getElementById("pconsult").textContent=calcText(ptotal.value,pot.value,pmed.value)};
+ ["pdate","ptotal","pot","pmed"].forEach(x=>document.getElementById(x).addEventListener("input",update));document.getElementById("patientForm").onsubmit=e=>{e.preventDefault();const item={id,date:pdate.value,name:pname.value.trim(),father:pfather.value.trim(),gender:pgender.value,procedure:pprocedure.value,total:n(ptotal.value),otCharges:n(pot.value),medicine:n(pmed.value)};let i=db.patients.findIndex(x=>x.id===id);if(i<0)db.patients.push(item);else db.patients[i]=item;save();closeModal()};
+}
+function openOPD(id){
+ const o=db.opd.find(x=>x.id===id)||{id:uid(),date:today(),total:"",note:""};
+ modal(id?"Edit OPD":"Add OPD",`<form id="opdForm" class="form-grid"><div class="form-group"><label>Date</label><input id="odate" type="date" value="${o.date}"></div><div class="form-group"><label>Day</label><input id="oday" readonly value="${dayName(o.date)}"></div><div class="form-group"><label>Total OPD</label><input id="ototal" type="number" min="0" step="0.01" required value="${o.total}"></div><div class="form-group"><label>Note</label><input id="onote" value="${esc(o.note)}"></div><div class="full"><button class="btn primary" style="width:100%">Save OPD</button></div></form>`);
+ odate.oninput=()=>oday.value=dayName(odate.value);document.getElementById("opdForm").onsubmit=e=>{e.preventDefault();const item={id,date:odate.value,total:n(ototal.value),note:onote.value.trim()};let i=db.opd.findIndex(x=>x.id===id);if(i<0)db.opd.push(item);else db.opd[i]=item;save();closeModal()};
+}
+function openExpense(id){
+ const expenseCategories = ["General", "Utilities", "Staff Salary", "Equipment", "Medicine", "Maintenance", "Rent", "Others"];
+ const e=db.expenses.find(x=>x.id===id)||{id:uid(),date:today(),category:"General",amount:"",note:"",receipt:null};
+ modal(id?"Edit Expense":"Add Expense",`<form id="expenseForm" class="form-grid">
+ <div class="form-group"><label>Date</label><input id="edate" type="date" value="${e.date}"></div>
+ <div class="form-group"><label>Day</label><input id="eday" readonly value="${dayName(e.date)}"></div>
+ <div class="form-group"><label>Category</label><select id="ecategory">${expenseCategories.map(c=>`<option ${e.category===c?"selected":""}>${c}</option>`).join("")}</select></div>
+ <div class="form-group"><label>Amount *</label><input id="eamount" type="number" min="0" step="0.01" required value="${e.amount}"></div>
+ <div class="form-group full"><label>Description / Note</label><textarea id="enote" rows="2">${esc(e.note||"")}</textarea></div>
+ <div class="form-group full"><label>Receipt (optional)</label><input id="ereceipt" type="file" accept="image/*,.pdf"><div class="file-name">${e.receipt?esc(e.receipt.name):"No file attached"}</div></div>
+ <div class="full"><button class="btn primary" style="width:100%">Save Expense</button></div></form>`);
+ edate.oninput=()=>eday.value=dayName(edate.value);
+ document.getElementById("expenseForm").onsubmit=async e=>{e.preventDefault();let receipt=e.receipt;if(ereceipt.files[0]){const f=ereceipt.files[0];receipt={name:f.name,type:f.type,data:await readFile(f)}}const item={id,date:edate.value,category:ecategory.value,amount:n(eamount.value),note:enote.value.trim(),receipt};let i=db.expenses.findIndex(x=>x.id===id);if(i<0)db.expenses.push(item);else db.expenses[i]=item;save();closeModal()};
+}
+function filterExpenses(){
+ const from=document.getElementById("expenseFrom").value, to=document.getElementById("expenseTo").value, cat=document.getElementById("expenseCategory").value;
+ let filtered=db.expenses;
+ if(from) filtered=filtered.filter(x=>x.date>=from);
+ if(to) filtered=filtered.filter(x=>x.date<=to);
+ if(cat) filtered=filtered.filter(x=>x.category===cat);
+ const rows=filtered.map((e,i)=>`<tr><td>${i+1}</td><td>${fmtDate(e.date)}</td><td>${dayName(e.date)}</td><td><span class="badge">${esc(e.category||"General")}</span></td><td>${esc(e.note||"-")}</td><td><b class="negative">${money(e.amount)}</b></td><td>${e.receipt?`<span class="file-name">📎 ${esc(e.receipt.name)}</span>`:"-"}</td><td><div class="actions"><button class="btn secondary small" onclick="openExpense('${e.id}')">Edit</button><button class="btn danger small" onclick="deleteItem('expenses','${e.id}')">Delete</button></div></td></tr>`).join("");
+ document.getElementById("expenseTableBody").innerHTML=rows||`<tr><td colspan="8" class="empty">No expenses match your filter.</td></tr>`;
+}
+function clearExpenseFilter(){
+ document.getElementById("expenseFrom").value="";
+ document.getElementById("expenseTo").value="";
+ document.getElementById("expenseCategory").value="";
+ renderExpenses();
+}
+function openPayment(id){
+ const p=db.payments.find(x=>x.id===id)||{id:uid(),date:today(),amount:"",note:"",proof:null};
+ modal(id?"Edit Doctor Payment":"Add Doctor Payment",`<form id="payForm" class="form-grid"><div class="form-group"><label>Date</label><input id="paydate" type="date" value="${p.date}"></div><div class="form-group"><label>Amount</label><input id="payamount" type="number" min="0" step="0.01" required value="${p.amount}"></div><div class="form-group full"><label>Note</label><input id="paynote" value="${esc(p.note)}"></div><div class="form-group full"><label>Payment Proof (optional)</label><input id="payproof" type="file" accept="image/*,.pdf"><div class="file-name">${p.proof?esc(p.proof.name):"No file attached"}</div></div><div class="full"><button class="btn primary" style="width:100%">Save Payment</button></div></form>`);
+ document.getElementById("payForm").onsubmit=async e=>{e.preventDefault();let proof=p.proof;if(payproof.files[0]){const f=payproof.files[0];proof={name:f.name,type:f.type,data:await readFile(f)}}const item={id,date:paydate.value,amount:n(payamount.value),note:paynote.value.trim(),proof};let i=db.payments.findIndex(x=>x.id===id);if(i<0)db.payments.push(item);else db.payments[i]=item;save();closeModal()};
+}
+function readFile(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
+function deleteItem(type,id){if(confirm("Delete this record?")){db[type]=db[type].filter(x=>x.id!==id);save()}}
+function addQualification(){db.doctor.qualifications.push("");save()}
+function removeQualification(i){db.doctor.qualifications.splice(i,1);save()}
+function addProcedure(){db.procedures.push("New Procedure");save()}
+function removeProcedure(i){db.procedures.splice(i,1);save()}
+function saveDoctor(){db.doctor.name=document.getElementById("docName").value.trim()||"Doctor OT";db.doctor.phone=document.getElementById("docPhone").value.trim();db.doctor.email=document.getElementById("docEmail").value.trim();save();alert("Doctor profile saved.")}
+function exportBackup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`doctor-ot-backup-${today()}.json`;a.click();URL.revokeObjectURL(a.href)}
+document.getElementById("restoreFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.patients||!x.opd||!x.expenses||!x.payments)throw Error();db=x;save();alert("Backup restored successfully.")}catch(err){alert("Invalid backup file.")}};r.readAsText(f);e.target.value=""}
+function resetAll(){if(confirm("This will permanently delete all records. Continue?")){localStorage.removeItem(KEY);db=loadDB();renderAll()}}
+document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>go(b.dataset.page));
+function go(page){currentPage=page;document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(page).classList.add("active");document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===page));document.getElementById("pageTitle").textContent=page==="payments"?"Doctor Payment":page==="opd"?"OPD":page[0].toUpperCase()+page.slice(1);document.getElementById("pageSub").textContent=page==="dashboard"?"Overview of your OT finances and activity":"Manage "+page.replace("payments","doctor payments")+" records";document.querySelector(".sidebar").classList.remove("open")}
+document.getElementById("menuBtn").onclick=()=>document.querySelector(".sidebar").classList.toggle("open");
+
+// ===== PWA: Install Banner Logic =====
+let deferredPrompt;
+const installBanner = document.getElementById('installBanner');
+const installBtn = document.getElementById('installBtn');
+const closeBanner = document.getElementById('closeInstallBanner');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBanner.classList.add('show');
+});
+
+installBtn.addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const result = await deferredPrompt.userChoice;
+    if (result.outcome === 'accepted') {
+      console.log('✅ App installed');
+      installBanner.classList.remove('show');
+    }
+    deferredPrompt = null;
+  }
+});
+
+closeBanner.addEventListener('click', () => {
+  installBanner.classList.remove('show');
+});
+
+window.addEventListener('appinstalled', () => {
+  console.log('✅ App installed successfully!');
+  installBanner.classList.remove('show');
+});
+
+// ===== PWA: Service Worker Register =====
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js')
+    .then(reg => console.log('✅ Service Worker registered!', reg))
+    .catch(err => console.log('❌ SW registration failed:', err));
+}
+
+renderAll();
+</script>
+</body>
+</html>
